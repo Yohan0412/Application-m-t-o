@@ -1,0 +1,91 @@
+.meteototal {
+    background: linear-gradient(to right, blue, #000070);
+    width: 100%;
+    height: auto;
+}
+
+.title_detail {
+    color: white;
+    text-align: center;
+    text-shadow: white 1px 1px 1px;
+    font-size: 3rem;
+}
+
+.date_detail {
+    color: white;
+    text-align: center;
+    text-shadow: white 1px 1px 1px;
+    font-size: 1,5rem;
+}
+
+/* Conteneur de perspective */
+.flip-card {
+  background-color: transparent;
+  width: 300px;
+  height: 400px;
+  perspective: 1000px; /* Important pour l'effet 3D */
+  cursor: pointer;
+  margin: 20px auto;
+}
+
+/* Conteneur interne qui tourne */
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+/* Classe déclenchée par le State React */
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Positionnement des faces */
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden; /* Masque le dos pendant la rotation */
+  backface-visibility: hidden;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Style Face Avant */
+.flip-card-front {
+  background: linear-gradient(135deg, #6dd5ed, #2193b0);
+  color: white;
+}
+
+/* Style Face Arrière */
+.flip-card-back {
+  background-color: #ffffff;
+  color: #333;
+  transform: rotateY(180deg); /* Crucial : déjà retournée par défaut */
+}
+
+.details-list {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+}
+
+.Heures {
+  background: rgba(0, 0, 0, 0.3);
+  color: black;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  height: auto;
+}
+
+.tspan {
+  color: white;
+}

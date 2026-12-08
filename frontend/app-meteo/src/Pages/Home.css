@@ -1,0 +1,93 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+.home {
+  position: relative;   /* nécessaire pour overlay */
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Colonne gauche = Montagne */
+.left {
+  width: 50%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Colonne droite = Mer */
+.right {
+  width: 50%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Overlay : titre + formulaire centré en haut */
+.overlay {
+  position: absolute;
+  top: 20px;               /* distance du haut */
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: 90%;              /* ou fixe selon besoin */
+  z-index: 10;             /* au-dessus des backgrounds */
+  color: white;
+}
+
+.overlay h1 {
+  font-size: 5rem;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  margin-bottom: 20px;
+}
+
+.overlay form {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.overlay input {
+  padding: 16px 24px;
+  border-radius: 5px;
+  border: none;
+  font-size: 1rem;
+}
+
+.overlay button {
+  padding: 14px 22px;
+  border-radius: 5px;
+  border: none;
+  background-color: #007BFF;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.overlay button:hover {
+  background-color: #0056b3;
+}
+
+.paca-container {
+ position: absolute;
+ bottom: 0px;
+ left: 50%;
+ transform: translateX(-50%);
+}
+
+.paca {
+    display: block;
+    margin: 0;
+    height: auto;
+    width: 100%;
+}

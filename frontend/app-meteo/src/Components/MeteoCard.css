@@ -1,0 +1,174 @@
+.Meteocard {
+    height: 100%;
+    width: 100%;
+    text-align: center;
+    align-items: center;
+}
+
+.pictogramme {
+  height: 150px;
+  width: 150px;
+}
+
+.sous_title {
+  font-size: 20px;
+  color: white;
+  text-shadow: 1px 1px 10px rgba(0, 0, 0, 0.5);
+}
+
+
+
+.pictogramme-h {
+  height: 20px;
+  width: 20px;
+}
+
+.picto {
+ height:50px;
+ width: 50px;
+}
+
+.ville {
+  padding-top: 1.5rem;
+    text-align: center;
+    font-size: 45px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 10px rgba(0, 0, 0, 0.5);
+
+}
+
+.infos {
+padding: 10px;
+}
+
+
+.card {
+  /* On centre la carte proprement sans margin-left fixe */
+  margin: 4rem auto; 
+  width: 45%;          
+  max-width: 800px;    
+  font-size: 15px;
+  /* Flexbox magique */
+  display: flex;
+  flex-direction: column; 
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.2);
+  height: auto;
+  color: white;
+  gap: 0rem;
+  border: solid 2px rgba(0, 0, 0, 0.2);
+  border-radius: 20px;
+  backdrop-filter: blur(10px); /* Petit effet de flou pour le style */
+}
+
+.picto {
+  height: 50px;
+  width: 50px;
+}
+
+/* 2. Media Query pour les tablettes et PC */
+@media (min-width: 768px) {
+  .card {
+    flex-direction: row;    /* On remet les éléments côte à côte */
+    text-align: left;       /* Optionnel : aligner le texte à gauche sur PC */
+    justify-content: space-evenly;
+  }
+.infos {
+    font-size: 15px;
+  }
+
+.pictogramme-h {
+  height: 50px;
+  width: 50px;
+}
+
+.picto {
+  height: 50px;
+  width: 50px;
+}
+
+}
+
+
+
+section{
+  display: flex;
+  justify-content: center;
+}
+  
+.wind{
+  display: flex;
+  justify-content: center;
+}
+
+
+
+
+.meteostatus {
+  font-size: 35px;
+  font-weight: bold;
+  Margin-top: -30px;
+}
+
+.droite {
+  width:auto;
+}
+
+.gauche {
+  width:auto;
+}
+
+.meteostatus {
+  width: auto;
+}
+
+.Heures {
+  margin-top: 0.5rem;
+  background: rgba(0, 0, 0, 0.3);
+  color: black;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  height: auto;
+}
+
+.title_card1 {
+  margin-top: 2.5rem;
+  font-size: 30px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 1px 1px 10px rgba(0, 0, 0, 0.5);
+}
+
+.aqi-badge {
+  /* On utilise la variable définie dans le style inline de React */
+  background-color: var(--aqi-color);
+  
+  /* Quelques ajustements pour que ce soit joli */
+  
+  border-radius: 12px;
+  color: white; 
+  transition: background-color 0.5s ease; 
+  display: inline-block;
+}
+
+.heures {
+  margin-top: 3rem;
+  background: rgba(0, 0, 0, 0.3);
+  color: black;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  height: auto;
+  border: solid 2px 2px 2px 2px rgba(0, 0, 0, 0.5);
+}
+
+.link-jour {
+  display: block; /* ou inline-block si tu veux */
+  text-decoration: none; /* enlève le soulignement */
+  color: inherit; /* garde la couleur du texte */
+}
