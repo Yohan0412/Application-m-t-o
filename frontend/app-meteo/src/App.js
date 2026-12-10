@@ -1,12 +1,11 @@
-import './App.css';
+import "./App.css";
 import Routeur from "./Routeur/Routeur";
 
 function App() {
-  
   return (
-  < div className="App">
-  <Routeur />
-  </div>
+    <div className="App">
+      <Routeur />
+    </div>
   );
 }
 

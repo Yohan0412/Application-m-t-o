@@ -31,7 +31,8 @@ villes = {
     "Gap": {"latitude": 44.558, "longitude": 6.077},
     "Seyne Les Alpes": {"latitude": 44.6667, "longitude": 6.6333},
     "Montréal": {"latitude": 45.5017, "longitude": -73.5673},
-    "Pointe à pitre": {"latitude": 16.2746, "longitude": -61.5571}
+    "Pointe à pitre": {"latitude": 16.2746, "longitude": -61.5571},
+    "Orcières": {"latitude":44.6972, "longitude": 6.3236},
 }
 
 weather_dict = {

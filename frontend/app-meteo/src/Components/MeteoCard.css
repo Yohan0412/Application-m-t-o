@@ -1,8 +1,8 @@
 .Meteocard {
-    height: 100%;
-    width: 100%;
-    text-align: center;
-    align-items: center;
+  height: 100%;
+  width: 100%;
+  text-align: center;
+  align-items: center;
 }
 
 .pictogramme {
@@ -16,42 +16,38 @@
   text-shadow: 1px 1px 10px rgba(0, 0, 0, 0.5);
 }
 
-
-
 .pictogramme-h {
   height: 20px;
   width: 20px;
 }
 
 .picto {
- height:50px;
- width: 50px;
+  height: 50px;
+  width: 50px;
 }
 
 .ville {
   padding-top: 1.5rem;
-    text-align: center;
-    font-size: 45px;
-    font-weight: bold;
-    color: white;
-    text-shadow: 1px 1px 10px rgba(0, 0, 0, 0.5);
-
+  text-align: center;
+  font-size: 45px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 1px 1px 10px rgba(0, 0, 0, 0.5);
 }
 
 .infos {
-padding: 10px;
+  padding: 10px;
 }
-
 
 .card {
   /* On centre la carte proprement sans margin-left fixe */
-  margin: 4rem auto; 
-  width: 45%;          
-  max-width: 800px;    
+  margin: 4rem auto;
+  width: 45%;
+  max-width: 800px;
   font-size: 15px;
   /* Flexbox magique */
   display: flex;
-  flex-direction: column; 
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   background: rgba(0, 0, 0, 0.2);
@@ -71,53 +67,47 @@ padding: 10px;
 /* 2. Media Query pour les tablettes et PC */
 @media (min-width: 768px) {
   .card {
-    flex-direction: row;    /* On remet les éléments côte à côte */
-    text-align: left;       /* Optionnel : aligner le texte à gauche sur PC */
+    flex-direction: row; /* On remet les éléments côte à côte */
+    text-align: left; /* Optionnel : aligner le texte à gauche sur PC */
     justify-content: space-evenly;
   }
-.infos {
+  .infos {
     font-size: 15px;
   }
 
-.pictogramme-h {
-  height: 50px;
-  width: 50px;
+  .pictogramme-h {
+    height: 50px;
+    width: 50px;
+  }
+
+  .picto {
+    height: 50px;
+    width: 50px;
+  }
 }
 
-.picto {
-  height: 50px;
-  width: 50px;
-}
-
-}
-
-
-
-section{
-  display: flex;
-  justify-content: center;
-}
-  
-.wind{
+section {
   display: flex;
   justify-content: center;
 }
 
-
-
+.wind {
+  display: flex;
+  justify-content: center;
+}
 
 .meteostatus {
   font-size: 35px;
   font-weight: bold;
-  Margin-top: -30px;
+  margin-top: -30px;
 }
 
 .droite {
-  width:auto;
+  width: auto;
 }
 
 .gauche {
-  width:auto;
+  width: auto;
 }
 
 .meteostatus {
@@ -146,12 +136,12 @@ section{
 .aqi-badge {
   /* On utilise la variable définie dans le style inline de React */
   background-color: var(--aqi-color);
-  
+
   /* Quelques ajustements pour que ce soit joli */
-  
+
   border-radius: 12px;
-  color: white; 
-  transition: background-color 0.5s ease; 
+  color: white;
+  transition: background-color 0.5s ease;
   display: inline-block;
 }
 

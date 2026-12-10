@@ -1,19 +1,19 @@
-import Lottie from 'lottie-react';
-import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
-import "./MeteoCard.css"
-import Cloudy from '../lottie/Cloudy.json';
+import Lottie from "lottie-react";
+import React, { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
+import "./MeteoCard.css";
+import Cloudy from "../lottie/Cloudy.json";
 import Foggy from "../lottie/Foggy.json";
 import Sun from "../lottie/Sun.json";
 import Fog from "../lottie/Fog.json";
 import Rain from "../lottie/Rain.json";
 import Snow from "../lottie/Snow.json";
 import Thunderstorm from "../lottie/Thunderstorm.json";
-import Ciel from "../assets/ciel.png"
-import Wind from "../lottie/Wind.json"
-import thermometre from "../lottie/Thermometer.json"
-import pourcentage from "../lottie/percentage.json"
-import "./meteoHeure.css"
+import Ciel from "../assets/ciel.png";
+import Wind from "../lottie/Wind.json";
+import thermometre from "../lottie/Thermometer.json";
+import pourcentage from "../lottie/percentage.json";
+import "./meteoHeure.css";
 
 const LOTTIES_MAPPING = {
   0: Sun,
@@ -37,45 +37,44 @@ const LOTTIES_MAPPING = {
   85: Snow,
   95: Thunderstorm,
   99: Thunderstorm,
-
-}
+};
 
 function MeteoHeure() {
   const [meteoData, setMeteoData] = useState(null);
   const [hourlyData, setHourlyData] = useState(null);
   const [dailyData, setDailyData] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [lottiePath, setLottiePath] = useState(null)
-  const {ville} = useParams();
+  const [lottiePath, setLottiePath] = useState(null);
+  const { ville } = useParams();
 
   useEffect(() => {
-    const apiUrl = `http://localhost:8000/meteo?ville=${ville}`; 
+    const apiUrl = `http://localhost:8000/meteo?ville=${ville}`;
 
     fetch(apiUrl)
-      .then(response => {
+      .then((response) => {
         if (!response.ok) {
           throw new Error(`Erreur HTTP: ${response.status}`);
         }
         return response.json();
       })
-      .then(data => {
+      .then((data) => {
         setMeteoData(data.daily[0]); // On prend les données du jour 1
         setHourlyData(data.hourly);
 
         // 1. Récupérer le code météo du Back-end
         const code = data.hourly[0].returncodenumber; // Assurez-vous que FastAPI renvoie 'weather_code'
-        
+
         // 2. Trouver le chemin Lottie correspondant
         const path = LOTTIES_MAPPING[code] || null;
-        setLottiePath(path); 
+        setLottiePath(path);
       })
-      .catch(error => {
+      .catch((error) => {
         console.error("Échec de la liaison back-front:", error);
       })
       .finally(() => {
         setLoading(false);
       });
-  }, [ville]); 
+  }, [ville]);
 
   if (loading) {
     return <div>Chargement des données météo...</div>;
@@ -87,41 +86,44 @@ function MeteoHeure() {
 
   const firstHumidity = hourlyData[0].relative_humidity_2m;
 
-console.log("Météo data:", meteoData);
-console.log("Hourly data:", hourlyData);
-console.log(firstHumidity);
+  console.log("Météo data:", meteoData);
+  console.log("Hourly data:", hourlyData);
+  console.log(firstHumidity);
 
-// --- Logique de filtrage ---
-const today = new Date();
-const todayStr = today.toLocaleDateString('fr-FR', {
-  day: '2-digit', month: '2-digit', year: 'numeric'
-});
+  // --- Logique de filtrage ---
+  const today = new Date();
+  const todayStr = today.toLocaleDateString("fr-FR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
 
-const hourlyToday = hourlyData.filter(item => 
-  item.datetime?.startsWith(todayStr)
-);  
+  const hourlyToday = hourlyData.filter((item) =>
+    item.datetime?.startsWith(todayStr),
+  );
 
-console.log("Hourly today:", hourlyToday);
+  console.log("Hourly today:", hourlyToday);
 
   return (
-    <div className='meteoheure'>
-        {hourlyToday.length > 0 ? (
+    <div className="meteoheure">
+      {hourlyToday.length > 0 ? (
         hourlyToday.map((item, index) => (
           <div className="box_heure" key={index}>
             <div>{item.datetime.slice(11, 16)}</div>
-            
-      {item.returncodenumber != null && LOTTIES_MAPPING[item.returncodenumber] ? (
-            <Lottie
-              className="pictogramme-h"
-              animationData={LOTTIES_MAPPING[item.returncodenumber]}
-              loop
-              autoplay
-            />
-          ) : (
-            <p>Icône non dispo pour le code : {item.returncodenumber}</p>
-          )}
 
-           <div>{item.weather}</div> 
+            {item.returncodenumber != null &&
+            LOTTIES_MAPPING[item.returncodenumber] ? (
+              <Lottie
+                className="pictogramme-h"
+                animationData={LOTTIES_MAPPING[item.returncodenumber]}
+                loop
+                autoplay
+              />
+            ) : (
+              <p>Icône non dispo pour le code : {item.returncodenumber}</p>
+            )}
+
+            <div>{item.weather}</div>
             <div>{item.temperature_2m}°C</div>
             <div>{item.precipitation_probability} %</div>
           </div>

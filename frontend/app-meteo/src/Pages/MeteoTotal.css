@@ -1,21 +1,21 @@
 .meteototal {
-    background: linear-gradient(to right, blue, #000070);
-    width: 100%;
-    height: auto;
+  background: linear-gradient(to right, blue, #000070);
+  width: 100%;
+  height: auto;
 }
 
 .title_detail {
-    color: white;
-    text-align: center;
-    text-shadow: white 1px 1px 1px;
-    font-size: 3rem;
+  color: white;
+  text-align: center;
+  text-shadow: white 1px 1px 1px;
+  font-size: 3rem;
 }
 
 .date_detail {
-    color: white;
-    text-align: center;
-    text-shadow: white 1px 1px 1px;
-    font-size: 1,5rem;
+  color: white;
+  text-align: center;
+  text-shadow: white 1px 1px 1px;
+  font-size: 1, 5rem;
 }
 
 /* Conteneur de perspective */
@@ -44,7 +44,8 @@
 }
 
 /* Positionnement des faces */
-.flip-card-front, .flip-card-back {
+.flip-card-front,
+.flip-card-back {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -55,7 +56,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 /* Style Face Avant */

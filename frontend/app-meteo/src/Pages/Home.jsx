@@ -18,11 +18,14 @@ function Home() {
 
   return (
     <div className="home">
-     <Menu />
+      <Menu />
       {/* Background split */}
-      <div className="left" style={{ backgroundImage: `url(${montagne})` }}></div>
+      <div
+        className="left"
+        style={{ backgroundImage: `url(${montagne})` }}
+      ></div>
       <div className="right" style={{ backgroundImage: `url(${mer})` }}></div>
-      
+
       {/* Contenu au-dessus */}
       <div className="overlay">
         <h1>Météo PACA</h1>
@@ -37,8 +40,8 @@ function Home() {
         </form>
       </div>
       <div className="paca-container">
-          <img className="paca" src={paca} alt="PACA" />
-        </div>
+        <img className="paca" src={paca} alt="PACA" />
+      </div>
     </div>
   );
 }

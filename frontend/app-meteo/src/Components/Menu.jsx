@@ -8,8 +8,8 @@ function NavBar() {
       <div className="menuBurger">
         <Menu>
           <a className="menu-item" href="/">
-              Home
-             </a>
+            Home
+          </a>
         </Menu>
       </div>
     </div>

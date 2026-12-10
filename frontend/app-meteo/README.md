@@ -20,8 +20,10 @@ Interface web développée en **React** et **CSS** pour consulter les prévision
 ## ⚙️ Installation et lancement en local
 
 Installer les dépendances :
+
 ```bash
 npm install
 
 Lancement : npm start
 
+```
